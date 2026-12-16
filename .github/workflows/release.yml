@@ -148,15 +148,16 @@ jobs:
           app="$(ls -d dist/mac*/*.app | head -n 1)"
           codesign --verify --deep --strict --verbose=2 "$app"
           spctl --assess --type execute --verbose "$app"
-      - name: Verify the signed disk image and app
+      - name: Verify the notarised disk image and the signed app
         if: steps.signing.outputs.signed == 'true'
         working-directory: ui
         run: |
+          # The disk image is a container. It is notarised and stapled, and
+          # the Developer ID signature is on the app inside it. codesign and
+          # spctl apply to that app. stapler validate applies to the image.
           for dmg in dist/*.dmg; do
             echo "== $dmg"
             xcrun stapler validate "$dmg"
-            codesign --verify --deep --strict --verbose=2 "$dmg"
-            spctl -a -vvv -t install "$dmg"
             mnt="$(mktemp -d)"
             hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$dmg"
             app="$(ls -d "$mnt"/*.app | head -n 1)"

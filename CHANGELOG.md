@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.7 - 2026-12-16
+## 0.3.8 - 2026-12-16
 
 Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidates.
 
@@ -18,6 +18,7 @@ Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidat
 ### Release process
 
 - The macOS build runs on the macos-15 runner, because the macos-14 runner image has been retired
+- The macOS release check validates the stapled notarisation ticket on the disk image, mounts the image, and verifies the signed app inside with codesign and Gatekeeper
 
 ### Dependencies
 
