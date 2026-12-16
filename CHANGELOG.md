@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.6 - 2026-12-16
+
+Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidates.
+
+### macOS
+
+- The macOS disk image is signed with a Developer ID certificate, notarized and stapled, so it opens without the "McParser is damaged" warning
+
+### Fixed
+
+- The installed app no longer crashes at startup with "Cannot find module './bazaar-autoupdate'". A packaging test fails if any module the app loads is left out of the package
+- The JSON functions in queries are built in, so queries using json_extract_string work in the signed Mac app and offline. DuckDB extension autoinstall and autoload are turned off, so a missing extension fails locally instead of fetching from the network
+- Query output renders every DuckDB type as readable text, including booleans, numbers, decimals, dates, timestamps, intervals, blobs, lists, structs and maps
+- Reopening a saved PE analysis from a case shows its flags and newer sections correctly
+
 ## 0.3.6-rc4 - 2026-11-02
 
 ### Fixed
