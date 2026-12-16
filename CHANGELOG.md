@@ -15,6 +15,10 @@ Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidat
 - Query output renders every DuckDB type as readable text, including booleans, numbers, decimals, dates, timestamps, intervals, blobs, lists, structs and maps
 - Reopening a saved PE analysis from a case shows its flags and newer sections correctly
 
+### Dependencies
+
+- evtx 0.15.1, serde_json 1.0.157, rusqlite 0.44 (libsqlite3-sys 0.41.0) and age 0.13 (curve25519-dalek 5.1.0), which fix published security advisories against the earlier versions
+
 ## 0.3.6-rc4 - 2026-11-02
 
 ### Fixed
