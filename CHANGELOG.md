@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.6 - 2026-12-16
+## 0.3.7 - 2026-12-16
 
 Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidates.
 
@@ -14,6 +14,10 @@ Signed and notarized macOS build, plus the fixes from the 0.3.6 release candidat
 - The JSON functions in queries are built in, so queries using json_extract_string work in the signed Mac app and offline. DuckDB extension autoinstall and autoload are turned off, so a missing extension fails locally instead of fetching from the network
 - Query output renders every DuckDB type as readable text, including booleans, numbers, decimals, dates, timestamps, intervals, blobs, lists, structs and maps
 - Reopening a saved PE analysis from a case shows its flags and newer sections correctly
+
+### Release process
+
+- The macOS build runs on the macos-15 runner, because the macos-14 runner image has been retired
 
 ### Dependencies
 
